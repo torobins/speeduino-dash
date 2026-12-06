@@ -57,9 +57,13 @@ pio device monitor
 
 ## WiFi
 
-Currently hardcoded in firmware:
-- SSID: `Penny`
-- Password: `foxglove2017`
+WiFi credentials live in `include/secrets.h`, which is gitignored. Before building:
+
+```
+cp include/secrets.example.h include/secrets.h
+```
+
+Then set `WIFI_SSID_VALUE` and `WIFI_PASS_VALUE` in `include/secrets.h`.
 
 ## Future Plans
 
