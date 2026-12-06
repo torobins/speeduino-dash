@@ -3,8 +3,14 @@
 #include <ESPAsyncWebServer.h>
 #include <AsyncTCP.h>
 
-const char* WIFI_SSID = "Penny";
-const char* WIFI_PASS = "foxglove2017";
+#if __has_include("secrets.h")
+#include "secrets.h"
+#else
+#error "Missing include/secrets.h: copy include/secrets.example.h to include/secrets.h and set your WiFi SSID and password."
+#endif
+
+const char* WIFI_SSID = WIFI_SSID_VALUE;
+const char* WIFI_PASS = WIFI_PASS_VALUE;
 
 #define SPEEDY_SERIAL Serial2
 #define SPEEDY_BAUD   115200
